@@ -1,0 +1,39 @@
+name: Daily Master Program Check
+
+on:
+  schedule:
+    # Runs daily at 09:00 UTC — adjust as needed
+    - cron: '0 9 * * *'
+  workflow_dispatch:         # Allow manual trigger from GitHub UI
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Facebook Master Scraper
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          GOOGLE_SHEETS_CREDENTIALS: ${{ secrets.GOOGLE_SHEETS_CREDENTIALS }}
+          GOOGLE_SHEET_NAME: ${{ secrets.GOOGLE_SHEET_NAME }}
+        run: |
+          python facebook_master_scraper.py \
+            --page "$FB_PAGE_ID" \
+            --token "$FB_ACCESS_TOKEN" \
+            --google-sheet "$GOOGLE_SHEET_NAME" \
+            --google-creds "$GOOGLE_SHEETS_CREDENTIALS" \
+            --incremental

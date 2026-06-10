@@ -1,0 +1,23 @@
+# Credentials
+credentials/facebook_token.txt
+credentials/google_sheets_creds.json
+credentials/*.json
+.env
+
+# State
+.last_run_state.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
